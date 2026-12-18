@@ -7,7 +7,7 @@ urlpatterns = [
     path("admin/", admin.site.urls),
     path("", views.home, name="home"),
     path("services/", views.service_list, name="service_list"),
-    path("services/<slug:slug>/", views.service_detail, name="service_detail"),
+    path("services/<str:slug>/", views.service_detail, name="service_detail"),
     path("request/", views.create_order, name="create_order"),
     path("account/", views.account, name="account"),
     path("register/", views.register, name="register"),
