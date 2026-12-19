@@ -8,6 +8,16 @@ class ServiceAdmin(admin.ModelAdmin):
     list_filter = ("is_active",)
     search_fields = ("title",)
 
+    fields = (
+        "title",
+        "slug",
+        "short_description",
+        "description",
+        "price_from",
+        "image_url",
+        "is_active",
+    )
+
 class OrderStatusHistoryInline(admin.TabularInline):
     model = OrderStatusHistory
     extra = 0

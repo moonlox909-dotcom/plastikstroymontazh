@@ -7,7 +7,16 @@
 <div class="hero-points mt-5"><span>✓ Бесплатная консультация</span><span>✓ Точный замер</span><span>✓ Гарантия на монтаж</span></div></div>
 <div class="col-lg-5 d-none d-lg-block"><div class="hero-card"><div class="window-illustration"><div></div><div></div><div></div><div></div></div><p class="mb-0 fw-semibold">Больше света. Больше уюта.</p><small class="text-secondary">Решения для квартиры и дома</small></div></div></div></div></section>
 <section class="container section-pad"><div class="text-center mb-5"><span class="eyebrow text-primary">ЧТО МЫ ДЕЛАЕМ</span><h2 class="section-title">Услуги компании</h2><p class="text-secondary">Подберём решение под ваш объект и бюджет.</p></div>
-<div class="row g-4">{% for service in services %}<div class="col-md-6 col-lg-4"><div class="service-card h-100"><div class="service-icon">▦</div><h3>{{ service.title }}</h3><p class="text-secondary">{{ service.short_description }}</p><div class="d-flex justify-content-between align-items-center mt-auto"><strong>от {{ service.price_from }} ₽</strong><a href="{% url 'service_detail' service.slug %}" class="link-arrow">Подробнее →</a></div></div></div>{% empty %}<p>Каталог пока заполняется. Запустите команду seed_services.</p>{% endfor %}</div>
+<div class="row g-4">{% for service in services %}<div class="col-md-6 col-lg-4"><div class="service-card h-100">
+    {% if service.image_url %}
+    <img src="{{ service.image_url }}"
+        alt="{{ service.title }}"
+        style="width: 100%; height: 220px; object-fit: cover; border-radius: 12px; margin-bottom: 20px;">
+    {% else %}
+        <div class="service-icon">▦</div>
+    {% endif %}
+    <h3>{{ service.title }}</h3>
+    <p class="text-secondary">{{ service.short_description }}</p><div class="d-flex justify-content-between align-items-center mt-auto"><strong>от {{ service.price_from }} ₽</strong><a href="{% url 'service_detail' service.slug %}" class="link-arrow">Подробнее →</a></div></div></div>{% empty %}<p>Каталог пока заполняется. Запустите команду seed_services.</p>{% endfor %}</div>
 <div class="text-center mt-4"><a class="btn btn-outline-primary" href="{% url 'service_list' %}">Все услуги</a></div></section>
 <section class="benefits"><div class="container section-pad"><div class="row g-4"><div class="col-md-4"><h3>01 / Внимание к деталям</h3><p>Помогаем выбрать подходящую конструкцию и комплектацию.</p></div><div class="col-md-4"><h3>02 / Понятный процесс</h3><p>Согласуем замер, стоимость и сроки до начала работ.</p></div><div class="col-md-4"><h3>03 / Чистый монтаж</h3><p>Работаем аккуратно и проверяем результат вместе с клиентом.</p></div></div></div></section>
 <section class="container section-pad text-center"><h2 class="section-title">Планируете обновить окна или балкон?</h2><p class="text-secondary">Оставьте заявку — обсудим задачу и подскажем оптимальный вариант.</p><a class="btn btn-primary btn-lg" href="{% url 'create_order' %}">Заказать консультацию</a></section>
