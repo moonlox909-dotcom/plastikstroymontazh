@@ -1,10 +1,6 @@
-
-from django.shortcuts import render
-
-
+from django.http import HttpResponse
 def lockout_response(request, credentials, *args, **kwargs):
-    return render(
-        request,
-        "lockout.html",
-        status=429
+    return HttpResponse(
+        "<h1>Вход временно заблокирован</h1><p>Слишком много неудачных попыток. "
+        "Попробуйте снова позже.</p>", status=429
     )
